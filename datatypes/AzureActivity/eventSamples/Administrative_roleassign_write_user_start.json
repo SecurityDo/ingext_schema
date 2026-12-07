@@ -1,0 +1,81 @@
+{
+  "@azure": {
+    "ReleaseVersion": "7.2026.44.5+cec996a.release_2026w44",
+    "RoleLocation": "East US 2",
+    "Stamp": "FDWeb",
+    "VmSku": "Standard_DS5_V2",
+    "callerIpAddress": "203.0.113.10",
+    "category": "Administrative",
+    "correlationId": "00000000-0000-4000-8000-000000000001",
+    "durationMs": "0",
+    "identity": {
+      "authorization": {
+        "action": "Microsoft.Authorization/roleAssignments/write",
+        "evidence": {
+          "principalId": "00000000000040008000000000000033",
+          "principalType": "User",
+          "role": "Owner",
+          "roleAssignmentId": "00000000000040008000000000000041",
+          "roleAssignmentScope": "/subscriptions/00000000-0000-4000-8000-000000000002",
+          "roleDefinitionId": "8e3af657a8ff443ca75c2fe8c4bcb635"
+        },
+        "scope": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/rg-test01/providers/Microsoft.Storage/storageAccounts/sttest01/blobServices/default/containers/container-test01/providers/Microsoft.Authorization/roleAssignments/00000000-0000-4000-8000-000000000003"
+      },
+      "claims": {
+        "acrs": "p1",
+        "aio": "JkERO/7dWSJETN3GQkbQx9Zx0vBQ0v9K1QKX+o9jCYPkZ/5M/qHwdrfdKBHw2bpQV2qd6ujpI05QFZb0Cw74Jxl143N/KhvWbCwj8aPvok7w7FHYIC9iPd1pwnt+QnB47IcP0/VB6qhcRl148+ZoVjXVcTzowTHI9oIv24bhAW1I19t608fUbPdBiZFucznOT0obyshn0CTODxzqAULaHVJhoflai1T0Z2U5eYNTMI5uJ3f0gArGNbPnuLrg43zaF40nkETZSO7aPJLCMgxmTh1/Ar3Mu5fGLMgtQkz1yulGVpri86+szNBzgXdSaXlM9sMz2QfL8aRm",
+        "appid": "04b07795-8ddb-461a-bbee-02f9e1bf7b46",
+        "appidacr": "0",
+        "aud": "https://management.core.windows.net/",
+        "exp": "1796474558",
+        "groups": "00000000-0000-4000-8000-000000000004, 00000000-0000-4000-8000-000000000005, 00000000-0000-4000-8000-000000000006, 00000000-0000-4000-8000-000000000007, 00000000-0000-4000-8000-000000000008, 00000000-0000-4000-8000-000000000009, 00000000-0000-4000-8000-00000000000a, 00000000-0000-4000-8000-00000000000b, 00000000-0000-4000-8000-00000000000c, 00000000-0000-4000-8000-00000000000d, 00000000-0000-4000-8000-00000000000e, 00000000-0000-4000-8000-00000000000f, 00000000-0000-4000-8000-000000000010, 00000000-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000012, 00000000-0000-4000-8000-000000000013, 00000000-0000-4000-8000-000000000014, 00000000-0000-4000-8000-000000000015, 00000000-0000-4000-8000-000000000016, 00000000-0000-4000-8000-000000000017, 00000000-0000-4000-8000-000000000018, 00000000-0000-4000-8000-000000000019, 00000000-0000-4000-8000-00000000001a, 00000000-0000-4000-8000-00000000001b, 00000000-0000-4000-8000-00000000001c, 00000000-0000-4000-8000-00000000001d, 00000000-0000-4000-8000-00000000001e, 00000000-0000-4000-8000-00000000001f, 00000000-0000-4000-8000-000000000020, 00000000-0000-4000-8000-000000000021, 00000000-0000-4000-8000-000000000022, 00000000-0000-4000-8000-000000000023, 00000000-0000-4000-8000-000000000024, 00000000-0000-4000-8000-000000000025, 00000000-0000-4000-8000-000000000026, 00000000-0000-4000-8000-000000000027, 00000000-0000-4000-8000-000000000028, 00000000-0000-4000-8000-000000000029, 00000000-0000-4000-8000-00000000002a, 00000000-0000-4000-8000-00000000002b, 00000000-0000-4000-8000-00000000002c, 00000000-0000-4000-8000-00000000002d, 00000000-0000-4000-8000-00000000002e, 00000000-0000-4000-8000-00000000002f, 00000000-0000-4000-8000-000000000030, 00000000-0000-4000-8000-000000000031",
+        "http://schemas_microsoft_com/2012/01/devicecontext/claims/identifier": "00000000-0000-4000-8000-000000000032",
+        "http://schemas_microsoft_com/claims/authnclassreference": "1",
+        "http://schemas_microsoft_com/claims/authnmethodsreferences": "pwd,rsa,mfa",
+        "http://schemas_microsoft_com/identity/claims/objectidentifier": "00000000-0000-4000-8000-000000000033",
+        "http://schemas_microsoft_com/identity/claims/scope": "user_impersonation",
+        "http://schemas_microsoft_com/identity/claims/tenantid": "00000000-0000-4000-8000-000000000034",
+        "http://schemas_xmlsoap_org/ws/2005/05/identity/claims/givenname": "Test",
+        "http://schemas_xmlsoap_org/ws/2005/05/identity/claims/name": "testuser@contoso.com",
+        "http://schemas_xmlsoap_org/ws/2005/05/identity/claims/nameidentifier": "Vo88cdr9DjosaZDAZVcekrPaWNCXQXnXBusUiJ9rJpu",
+        "http://schemas_xmlsoap_org/ws/2005/05/identity/claims/surname": "User",
+        "http://schemas_xmlsoap_org/ws/2005/05/identity/claims/upn": "testuser@contoso.com",
+        "iat": "1796468871",
+        "idtyp": "user",
+        "ipaddr": "203.0.113.10",
+        "iss": "https://sts.windows.net/00000000-0000-4000-8000-000000000034/",
+        "name": "Test User",
+        "nbf": "1796468871",
+        "onprem_sid": "F-9-3-67-6375035438-8706769665-699135289-8597",
+        "puid": "795990790218R33C",
+        "pwd_url": "https://go.microsoft.com/fwlink/?linkid=2224198",
+        "rh": "4.MBuGUT__HtEQGlLF7Eo9fRiiaZTRh6gJshaMazFqnzk0MRRlLK6RLX.",
+        "sid": "39161329-4792-6516-8925-235430925138",
+        "uti": "Ajo93p92C3mXNhA2wPwEJG",
+        "ver": "1.0",
+        "wids": "00000000-0000-4000-8000-000000000036,00000000-0000-4000-8000-000000000037,00000000-0000-4000-8000-000000000038,00000000-0000-4000-8000-000000000039,00000000-0000-4000-8000-00000000003a,00000000-0000-4000-8000-00000000003b,00000000-0000-4000-8000-00000000003c,00000000-0000-4000-8000-00000000003d,00000000-0000-4000-8000-00000000003e,00000000-0000-4000-8000-00000000003f",
+        "xms_act_fct": "3 5",
+        "xms_aud_guid": "797f4846-ba00-4fd7-ba43-dac1f8f63013",
+        "xms_ftd": "9mlof6JKH9vL5jWGqZegPL0frqvOP89VB2rUlwPqNjBRrPCmw7K8vR2lx49u",
+        "xms_idrel": "10 1",
+        "xms_sub_fct": "3 4",
+        "xms_tcdt": "5945627212"
+      }
+    },
+    "level": "Information",
+    "operationName": "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE",
+    "properties": {
+      "entity": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/rg-test01/providers/Microsoft.Storage/storageAccounts/sttest01/blobServices/default/containers/container-test01/providers/Microsoft.Authorization/roleAssignments/00000000-0000-4000-8000-000000000003",
+      "eventCategory": "Administrative",
+      "hierarchy": "00000000-0000-4000-8000-000000000034/00000000-0000-4000-8000-000000000002",
+      "message": "Microsoft.Authorization/roleAssignments/write",
+      "requestbody": "{\"properties\":{\"roleDefinitionId\":\"/subscriptions/00000000-0000-4000-8000-000000000002/providers/Microsoft.Authorization/roleDefinitions/ba92f5b4-2d11-453d-a403-e96b0029c9fe\",\"principalId\":\"00000000-0000-4000-8000-000000000040\",\"principalType\":\"ServicePrincipal\"}}"
+    },
+    "resourceId": "/SUBSCRIPTIONS/00000000-0000-4000-8000-000000000002/RESOURCEGROUPS/RG-TEST01/PROVIDERS/MICROSOFT.STORAGE/STORAGEACCOUNTS/STTEST01/BLOBSERVICES/DEFAULT/CONTAINERS/CONTAINER-TEST01/PROVIDERS/MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/00000000-0000-4000-8000-000000000003",
+    "resultSignature": "Started.",
+    "resultType": "Start",
+    "tenantId": "00000000-0000-4000-8000-000000000034",
+    "time": "2026-12-05T11:38:18.0546492Z"
+  },
+  "@timestamp": 1796470698054
+}

@@ -1,0 +1,79 @@
+{
+  "@azure": {
+    "ReleaseVersion": "7.2026.44.5+cec996a.release_2026w44",
+    "RoleLocation": "East US 2",
+    "Stamp": "FDWeb",
+    "VmSku": "Standard_DS5_V2",
+    "callerIpAddress": "2001:db8::a",
+    "category": "Administrative",
+    "correlationId": "00000000-0000-4000-8000-000000000001",
+    "durationMs": "76",
+    "identity": {
+      "authorization": {
+        "action": "Microsoft.Storage/storageAccounts/listKeys/action",
+        "evidence": {
+          "principalId": "0000000000004000800000000000001a",
+          "principalType": "User",
+          "role": "Owner",
+          "roleAssignmentId": "00000000000040008000000000000028",
+          "roleAssignmentScope": "/subscriptions/00000000-0000-4000-8000-000000000002",
+          "roleDefinitionId": "8e3af657a8ff443ca75c2fe8c4bcb635"
+        },
+        "scope": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/rg-test01/providers/Microsoft.Storage/storageAccounts/sttest01"
+      },
+      "claims": {
+        "acrs": "p1",
+        "aio": "LNUN+/1lWEMBG9xeVHJChfMS8+7uhBIFRTAt3B/R24s10XdKB+1InLSYymXANHol3ZgZ+hB3i6+NsDjQhTv+trYeESdGT7URDfmf7NhD6wetY5PWNZBUZxekKyjmz9AxJLS9jtNJUcKZEp18t7hafdkQ6EPsFzG59rYr1Ztp02qFkvbIZl9GlJQwWkVyLfm7vXe3vFzv2OWlQbh2FRTMrPW4C/ber5SP3DK5BLfbMU83WHn4lxzS1VCi2whKXrY1h5qJHRlH6AIxCNtaRd5YDBiooc3QdXe3NPw9NXrN8g/DItZGXjlEjH60UiTwjdKHtVCvtDXTEmUJOzfmdprKPnUAA8Z8PjQ+zB==",
+        "appid": "00000000-0000-4000-8000-000000000003",
+        "appidacr": "0",
+        "aud": "https://management.core.windows.net/",
+        "exp": "1796425969",
+        "groups": "00000000-0000-4000-8000-000000000004,00000000-0000-4000-8000-000000000005,00000000-0000-4000-8000-000000000006,00000000-0000-4000-8000-000000000007,00000000-0000-4000-8000-000000000008,00000000-0000-4000-8000-000000000009,00000000-0000-4000-8000-00000000000a,00000000-0000-4000-8000-00000000000b,00000000-0000-4000-8000-00000000000c,00000000-0000-4000-8000-00000000000d,00000000-0000-4000-8000-00000000000e,00000000-0000-4000-8000-00000000000f,00000000-0000-4000-8000-000000000010,00000000-0000-4000-8000-000000000011,00000000-0000-4000-8000-000000000012,00000000-0000-4000-8000-000000000013,00000000-0000-4000-8000-000000000014,00000000-0000-4000-8000-000000000015,00000000-0000-4000-8000-000000000016,00000000-0000-4000-8000-000000000017,00000000-0000-4000-8000-000000000018,00000000-0000-4000-8000-000000000019",
+        "http://schemas_microsoft_com/claims/authnclassreference": "1",
+        "http://schemas_microsoft_com/claims/authnmethodsreferences": "pwd,mfa",
+        "http://schemas_microsoft_com/identity/claims/objectidentifier": "00000000-0000-4000-8000-00000000001a",
+        "http://schemas_microsoft_com/identity/claims/scope": "user_impersonation",
+        "http://schemas_microsoft_com/identity/claims/tenantid": "00000000-0000-4000-8000-00000000001b",
+        "http://schemas_xmlsoap_org/ws/2005/05/identity/claims/givenname": "Test",
+        "http://schemas_xmlsoap_org/ws/2005/05/identity/claims/name": "testuser@contoso.com",
+        "http://schemas_xmlsoap_org/ws/2005/05/identity/claims/nameidentifier": "s4QNOraPJT7Zv8sClxwAqn6hdnkvN_h0YMWtUX-9p5f",
+        "http://schemas_xmlsoap_org/ws/2005/05/identity/claims/surname": "User",
+        "http://schemas_xmlsoap_org/ws/2005/05/identity/claims/upn": "testuser@contoso.com",
+        "iat": "1796421628",
+        "idtyp": "user",
+        "ipaddr": "2001:db8::a",
+        "iss": "https://sts.windows.net/00000000-0000-4000-8000-00000000001b/",
+        "name": "Test User",
+        "nbf": "1796421628",
+        "puid": "39344508CNE8F3HI",
+        "rh": "5.IYwGPV__UlHBXpVW9Mz5zAaxrBTNy3vYoecMvbAvarn9DVBCZSFJFG.",
+        "sid": "82211947-8173-4436-2507-22245729044x",
+        "uti": "e2JpPuTS1J-cGFGGH7YxTQ",
+        "ver": "1.0",
+        "wids": "00000000-0000-4000-8000-00000000001d,00000000-0000-4000-8000-00000000001e,00000000-0000-4000-8000-00000000001f,00000000-0000-4000-8000-000000000020,00000000-0000-4000-8000-000000000021,00000000-0000-4000-8000-000000000022,00000000-0000-4000-8000-000000000023,00000000-0000-4000-8000-000000000024,00000000-0000-4000-8000-000000000025,00000000-0000-4000-8000-000000000026,00000000-0000-4000-8000-000000000027",
+        "xms_act_fct": "3 5",
+        "xms_aud_guid": "797f4846-ba00-4fd7-ba43-dac1f8f63013",
+        "xms_ftd": "L6not9u_IEx_GTLXBDztdpKfsAOrMD-ORwt2zfayO4DZmZRdHJF3JVQlyGU",
+        "xms_idrel": "8 1",
+        "xms_sub_fct": "3 10",
+        "xms_tcdt": "5945627212"
+      }
+    },
+    "level": "Information",
+    "operationName": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+    "properties": {
+      "entity": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/rg-test01/providers/Microsoft.Storage/storageAccounts/sttest01",
+      "eventCategory": "Administrative",
+      "hierarchy": "00000000-0000-4000-8000-00000000001b/00000000-0000-4000-8000-000000000002",
+      "message": "Microsoft.Storage/storageAccounts/listKeys/action",
+      "serviceRequestId": null,
+      "statusCode": "OK"
+    },
+    "resourceId": "/SUBSCRIPTIONS/00000000-0000-4000-8000-000000000002/RESOURCEGROUPS/RG-TEST01/PROVIDERS/MICROSOFT.STORAGE/STORAGEACCOUNTS/STTEST01",
+    "resultSignature": "Succeeded.OK",
+    "resultType": "Success",
+    "tenantId": "00000000-0000-4000-8000-00000000001b",
+    "time": "2026-12-04T22:07:45.7322804Z"
+  },
+  "@timestamp": 1796422065732
+}
