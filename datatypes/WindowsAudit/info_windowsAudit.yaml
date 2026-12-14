@@ -426,7 +426,7 @@ fields:
 
   - name: _http.pathDecoded
     type: String
-    description: "path URL-decoded once for matching: + and every printable-ASCII escape (%20-%7E, so %2e -> ., %2f -> /, %5c -> \\) plus the UTF-8 escapes of U+201C, U+201D, U+FF02, U+2028, U+2029. %25 gives % and is not decoded again (%252E -> %2E); other escapes are kept. Match encoded attack strings (traversal, cookieless /(S(...))/ segments, #ExternalSource) here rather than in path."
+    description: "path URL-decoded once for matching: + and every printable-ASCII escape (%20-%7E, so %2e -> ., %2f -> /, %5c -> \\) plus the UTF-8 escapes of U+201C, U+201D, U+FF02, U+2028, U+2029. %25 gives % and is not decoded again (%252E -> %2E); other escapes are kept. Match encoded attack strings (traversal, cookieless /(S(...))/ segments, #ExternalSource) here rather than in path. IIS writes a space in cs-uri-stem as + and keeps other escapes, so a client's /..%20/ is logged as /..+/ (never %20) and appears here as /.. /; HTTPERR keeps %20, which also decodes to a space, so match '.. /' here for both logs. A literal + is logged the same way (/+CSCOT+/ gives / CSCOT /): match those on path."
     sampleValues: ["/scripts/..\\..\\winnt/system32/cmd.exe"]
     applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
 
