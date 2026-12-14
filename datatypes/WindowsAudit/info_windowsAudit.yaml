@@ -414,7 +414,7 @@ fields:
 
   - name: _http.path
     type: String
-    description: "Request path, raw as logged (cs-uri-stem; for HTTPERR the part of cs-uri before the first ?)."
+    description: "Request path as logged (cs-uri-stem; for HTTPERR the part of cs-uri before the first ?). IIS logs the stem decoded and canonicalized except for requests rejected for double escaping (404.11), which keep their escapes; see pathDecoded."
     sampleValues: ["/default.aspx"]
     applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
 
@@ -426,7 +426,7 @@ fields:
 
   - name: _http.pathDecoded
     type: String
-    description: "path URL-decoded once for matching: + and every printable-ASCII escape (%20-%7E, so %2e -> ., %2f -> /, %5c -> \\) plus the UTF-8 escapes of U+201C, U+201D, U+FF02, U+2028, U+2029. %25 gives % and is not decoded again (%252E -> %2E); other escapes are kept. Match encoded attack strings (traversal, cookieless /(S(...))/ segments, #ExternalSource) here rather than in path. IIS writes a space in cs-uri-stem as + and keeps other escapes, so a client's /..%20/ is logged as /..+/ (never %20) and appears here as /.. /; HTTPERR keeps %20, which also decodes to a space, so match '.. /' here for both logs. A literal + is logged the same way (/+CSCOT+/ gives / CSCOT /): match those on path."
+    description: "path URL-decoded once for matching: + and every printable-ASCII escape (%20-%7E, so %2e -> ., %2f -> /, %5c -> \\) plus the UTF-8 escapes of U+201C, U+201D, U+FF02, U+2028, U+2029. %25 gives % and is not decoded again (%252E -> %2E); other escapes are kept. Match encoded attack strings (traversal, cookieless /(S(...))/ segments, #ExternalSource) here rather than in path. IIS logs the stem of a served request already decoded and canonicalized (%28 %23 %5C as ( # /, UTF-8 escapes as the characters, a space as +, so a client's /..%20/ is logged /..+/ and appears here as /.. /), and only a request rejected for double escaping (404.11) raw; HTTPERR's cs-uri is raw. Matching here covers both: '.. /', '(s(', '(x(', 'winsxs', '#externalsource', case-insensitively. IIS resolves '..' before logging, so a cookieless /(S(...))/..? request is logged as / and that marker is not in IIS data. A literal + also becomes a space (/+CSCOT+/ gives / CSCOT /): match those on path."
     sampleValues: ["/scripts/..\\..\\winnt/system32/cmd.exe"]
     applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
 
