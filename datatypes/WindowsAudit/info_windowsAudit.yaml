@@ -25,6 +25,14 @@ description: >-
   Several EventData fields carry Windows message-table references rather than
   text — a "%%NNNN" token (for example ElevatedToken "%%1842" = Yes). The common
   tokens are documented on the individual fields below.
+
+  The same table also holds the lines NXLog reads from text files (im_file):
+  IIS site logs (SourceModuleName "iis_in"), the HTTP.sys error log
+  ("httperr_in"), DHCP server logs ("dhcp_in") and any other file the agent
+  tails. These records have no EventID; select them with SourceModuleName.
+  IIS and HTTPERR lines are split into w3c.* and _http.* (see the W3C FILE
+  LOGS section) by parser version 20261214-1 and later; on older records the
+  line is only in ['@message'].
 fields:
 
   # ==========================================
@@ -43,6 +51,10 @@ fields:
       The same record delivered twice gets two different timestamps. Use it to
       select a window; take event order and event time from EventTime and
       RecordNumber.
+      Exception: a W3C file-log line (IIS, HTTPERR; w3cLayout set) gets the
+      line's own date and time, which W3C logs write in UTC, unless that is more than a
+      day ahead of arrival. IIS buffers its writes, so such lines otherwise
+      arrive up to a minute late and stacked in the same second.
     applicableEventIDs: ["All"]
 
   - name: size
@@ -312,15 +324,194 @@ fields:
 
   - name: SourceModuleName
     type: String
-    description: "NXLog input module instance that collected the record (collector-side config name, e.g. \"security_in\"). Use it to separate log sources if one agent collects several channels."
-    sampleValues: ["security_in"]
+    description: "NXLog input module instance that collected the record (collector-side config name, e.g. \"security_in\"). Use it to separate log sources if one agent collects several channels. For file logs it names the file set: \"iis_in\" (IIS site logs), \"httperr_in\" (HTTP.sys error log), \"dhcp_in\"; the names come from the agent's config, so check the values a tenant actually has."
+    sampleValues: ["security_in", "iis_in", "httperr_in", "dhcp_in"]
     applicableEventIDs: ["All"]
 
   - name: SourceModuleType
     type: String
-    description: "NXLog input module type. \"im_msvistalog\" for the Windows Event Log reader."
-    sampleValues: ["im_msvistalog"]
+    description: "NXLog input module type. \"im_msvistalog\" for the Windows Event Log reader, \"im_file\" for lines read from a text file (IIS, HTTPERR, DHCP logs; no EventID), \"im_internal\" for the agent's own messages, \"im_winperfcount\" for performance counters."
+    sampleValues: ["im_msvistalog", "im_file"]
     applicableEventIDs: ["All"]
+
+  # ==========================================
+  # W3C FILE LOGS — IIS site logs and the HTTP.sys error log (SourceModuleType "im_file")
+  # One record per log line. No EventID: select with SourceModuleName
+  # ("iis_in", "httperr_in") or isnotempty(_http.logType). w3c.* holds every field
+  # of the line under its W3C name; _http.* holds the same request under fixed
+  # names, whatever fields the site logs. Parser version 20261214-1 and later.
+  # ==========================================
+  - name: "@message"
+    type: String
+    description: "The raw record text; for a file log, the whole log line as written. Bracket-quote it: tostring(['@message']). On IIS/HTTPERR records from before parser 20261214-1 this is the only copy of the request."
+    sampleValues: ["2026-12-11 22:34:34 192.168.1.201 GET / - 80 - 192.168.1.220 curl/8.12.1 - 200 0 0 1"]
+    applicableEventIDs: ["All"]
+
+  - name: FileName
+    type: String
+    description: "Path of the file the agent read the line from. IIS site logs are under ...\\LogFiles\\W3SVC<site id>\\, the HTTP.sys error log under ...\\LogFiles\\HTTPERR\\."
+    sampleValues: ["C:\\inetpub\\logs\\LogFiles\\W3SVC1\\u_ex261211.log", "C:\\Windows\\System32\\LogFiles\\HTTPERR\\httperr1.log"]
+    applicableEventIDs: ["im_file"]
+
+  - name: W3CFields
+    type: String
+    description: "The file's #Fields: header as the agent last saw it. Empty after an agent restart until the file's next header, and always empty for HTTPERR when the agent reads from the end of the file; the parser then uses the default layout (see w3cLayout)."
+    sampleValues: ["date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) cs(Referer) sc-status sc-substatus sc-win32-status time-taken"]
+    applicableEventIDs: ["im_file"]
+
+  - name: w3cLayout
+    type: String
+    description: "Where the field names of w3c.* came from: \"header\" (W3CFields) or \"<log>-default-<count>\" when the agent sent no header (iis-default-15 / -14, httperr-default-13 / -16 / -17). Set on every split W3C line, including W3C files other than IIS/HTTPERR (FTP, SMTP), which get w3c.* but no _http.*."
+    sampleValues: ["header", "httperr-default-16"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: w3cError
+    type: String
+    description: "Why a W3C line was not split (field count differs from the header, no default layout with that count, line does not start with a date and time). When it is set, w3c.* and _http.* are absent and the line is only in ['@message']."
+    sampleValues: ["no #Fields header, and no default iis layout has 19 fields"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: w3c
+    type: Dynamic
+    description: "Every field of the line, keyed by its W3C name lowercased with punctuation turned into _: w3c.date, w3c.time, w3c.s_ip, w3c.c_ip, w3c.cs_method, w3c.cs_uri_stem, w3c.cs_uri_query, w3c.cs_user_agent (from cs(User-Agent)), w3c.cs_referer, w3c.cs_host, w3c.sc_status, w3c.sc_bytes, w3c.time_taken; HTTPERR adds w3c.c_port, w3c.cs_uri, w3c.s_reason, w3c.s_queuename. Custom fields keep their name (X-Forwarded-For -> w3c.x_forwarded_for). All values are strings as logged (W3C writes a space as +); fields logged as - are absent. Prefer _http.* for queries that must work across sites."
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.logType
+    type: String
+    description: "\"iis\" (a site log line: the request reached IIS) or \"httperr\" (HTTP.sys rejected the request before IIS saw it)."
+    sampleValues: ["iis", "httperr"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.clientIp
+    type: String
+    description: "Client address (c-ip), IPv6 zone removed. On a site behind a proxy or load balancer it is the proxy; see _http.xForwardedFor."
+    sampleValues: ["192.168.1.220", "::1"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.clientPort
+    type: Integer
+    description: "Client port (c-port, HTTPERR only)."
+    sampleValues: ["40142"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.serverIp
+    type: String
+    description: "Server address the request arrived on (s-ip), IPv6 zone removed."
+    sampleValues: ["192.168.1.201"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.serverPort
+    type: Integer
+    description: "Server port (s-port)."
+    sampleValues: ["80", "443"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.method
+    type: String
+    description: "Request method as sent, not uppercased (cs-method). Unusual verbs (PROPFIND, TRACK, DEBUG, lowercase get) are scanner traffic."
+    sampleValues: ["GET", "POST", "PROPFIND"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.path
+    type: String
+    description: "Request path as logged (cs-uri-stem; for HTTPERR the part of cs-uri before the first ?). IIS logs the stem decoded and canonicalized except for requests rejected for double escaping (404.11), which keep their escapes; see pathDecoded."
+    sampleValues: ["/default.aspx"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.query
+    type: String
+    description: "Query string without the ?, raw as logged (cs-uri-query; for HTTPERR the part of cs-uri after the first ?)."
+    sampleValues: ["id=1%3B%20WAITFOR%20DELAY"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.pathDecoded
+    type: String
+    description: "path URL-decoded once for matching: + and every printable-ASCII escape (%20-%7E, so %2e -> ., %2f -> /, %5c -> \\) plus the UTF-8 escapes of U+201C, U+201D, U+FF02, U+2028, U+2029. %25 gives % and is not decoded again (%252E -> %2E); other escapes are kept. Match encoded attack strings (traversal, cookieless /(S(...))/ segments, #ExternalSource) here rather than in path. IIS logs the stem of a served request already decoded and canonicalized (%28 %23 %5C as ( # /, UTF-8 escapes as the characters, a space as +, so a client's /..%20/ is logged /..+/ and appears here as /.. /), and only a request rejected for double escaping (404.11) raw; HTTPERR's cs-uri is raw. Matching here covers both: '.. /', '(s(', '(x(', 'winsxs', '#externalsource', case-insensitively. IIS resolves '..' before logging, so a cookieless /(S(...))/..? request is logged as / and that marker is not in IIS data. A literal + also becomes a space (/+CSCOT+/ gives / CSCOT /): match those on path."
+    sampleValues: ["/scripts/..\\..\\winnt/system32/cmd.exe"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.queryDecoded
+    type: String
+    description: "query URL-decoded once, as pathDecoded."
+    sampleValues: ["id=1; WAITFOR DELAY '0:0:5'--"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.host
+    type: String
+    description: "Host header, lowercased (cs-host; only when the site logs it)."
+    sampleValues: ["www.example.com"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.userAgent
+    type: String
+    description: "User-Agent with W3C's + turned back into spaces (cs(User-Agent))."
+    sampleValues: ["Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.20348.2227"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.referer
+    type: String
+    description: "Referer header (cs(Referer))."
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.username
+    type: String
+    description: "Authenticated user (cs-username); absent for anonymous requests."
+    sampleValues: ["CORP\\alice"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.version
+    type: String
+    description: "Protocol version (cs-version)."
+    sampleValues: ["HTTP/1.1", "HTTP/2"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.status
+    type: Integer
+    description: "HTTP status (sc-status)."
+    sampleValues: ["200", "404", "503"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.subStatus
+    type: Integer
+    description: "IIS substatus (sc-substatus): 404.11 double escaping, 404.14 URL too long, 404.15 query too long."
+    sampleValues: ["0", "11"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.win32Status
+    type: Integer
+    description: "Win32 status of the request (sc-win32-status); 2 = file not found, 64 = client disconnected."
+    sampleValues: ["0", "2"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.timeTaken
+    type: Integer
+    description: "Milliseconds to serve the request (time-taken)."
+    sampleValues: ["15"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.bytesSent
+    type: Integer
+    description: "Bytes sent to the client (sc-bytes; only when the site logs it)."
+    sampleValues: ["5120"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.bytesReceived
+    type: Integer
+    description: "Bytes received from the client (cs-bytes; only when the site logs it)."
+    sampleValues: ["431"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.reason
+    type: String
+    description: "HTTP.sys reason the request was rejected (s-reason, HTTPERR only): URL, Verb, BadRequest, Hostname, RangeNotSatisfiable, AppOffline, ConnLimit, Timer_*."
+    sampleValues: ["URL", "Verb", "AppOffline"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
+
+  - name: _http.xForwardedFor
+    type: String
+    description: "X-Forwarded-For as logged by a custom field (X-Forwarded-For), + turned back into spaces: the original client behind a proxy."
+    sampleValues: ["203.0.113.9, 10.0.0.1"]
+    applicableEventIDs: ["im_file: IIS and HTTPERR lines"]
 
   # ==========================================
   # SUBJECT — the account that performed / requested the operation
